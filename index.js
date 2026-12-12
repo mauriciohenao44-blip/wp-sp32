@@ -5,7 +5,7 @@ app.get('/webhook', (req, res) => {
 const mode = req.query['hub.mode'];
 const token = req.query['hub.verify_token'];
 const challenge = req.query['hub.challenge'];
-if (mode && token === 'mi_token_secreto') {
+if (mode && token === '3711') {
 res.status(200).send(challenge);
 } else {
 res.sendStatus(403);
