@@ -1,36 +1,30 @@
 const express = require('express');
-const aplicacion = express();
+const axios = require('axios');
 
-aplicacion.use(express.json());
+const app = express();
+app.use(express.json());
 
-aplicacion.get('/webhook', (req, res) => {
-  const modo = req.query['hub.mode'];
-  const token = req.query['hub.verify_token'];
-  const desafio = req.query['hub.challenge'];
+app.get('/webhook', (req, res) => {
+const mode = req.query['hub.mode'];
+const token = req.query['hub.verify_token'];
+const challenge = req.query['hub.challenge'];
 
-  if (modo && token === '3711') {
-    res.status(200).type('text/plain').send(desafio);
-  } else {
-    res.sendStatus(403);
-  }
+if (mode && token === 'TU_TOKEN_DE_VERIFICACION') {
+res.status(200).type('text/plain').send(challenge);
+} else {
+res.sendStatus(403);
+}
 });
 
-aplicacion.post('/webhook', (req, res) => {
-  const body = req.body;
+app.post('/webhook', async (req, res) => {
+const body = req.body;
 
-  if (body.object === 'page' && body.entry && body.entry[0].changes) {
-    const value = body.entry[0].changes[0].value;
-    if (value.messages) {
-      const message = value.messages[0];
-      if (message.type === 'image') {
-        console.log('Es una foto. Listo para verificar el pago.');
-      }
-    }
-  }
+if (body.object === 'página' && body.entry && body.entry[0].changes) {
+const value = body.entry[0].changes[0].value;
+if (value.messages) {
+const message = value.messages[0];
+if (message.type === 'image')
 
-  res.status(200).send('EVENTO_RECIBIDO');
-});
 
-aplicacion.listen(3000, '0.0.0.0', () => {
-  console.log('Servidor escuchando');
-});
+
+
