@@ -8,7 +8,7 @@ app.get('/webhook', (req, res) => {
   const challenge = req.query['hub.challenge'];
 
   if (mode && token === '3711') {
-    res.status(200).send(challenge);
+    res.status(200).type('text/plain').send(challenge);
   } else {
     res.sendStatus(403);
   }
