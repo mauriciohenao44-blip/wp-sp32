@@ -22,7 +22,6 @@ app.post('/webhook', (req, res) => {
   res.sendStatus(200);
 });
 
-app.listen(PORT, () => {
-
-  console.log(Servidor corriendo en puerto ${PORT});
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(Servidor escuchando en puerto ${PORT});
 });
