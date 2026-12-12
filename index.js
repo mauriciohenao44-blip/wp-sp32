@@ -10,9 +10,9 @@ res.status(200).type('text/plain').send(challenge);
 } else {
 res.sendStatus(403);
 }
-});
-app.post('/webhook', (req, res) => {
-res.sendStatus(200);
+});app.post('/webhook', (req, res) => {
+  console.log(req.body);
+  res.status(200).send('EVENT_RECEIVED');
 });
 app.listen(3000, '0.0.0.0', () => {
 console.log('Servidor escuchando');
